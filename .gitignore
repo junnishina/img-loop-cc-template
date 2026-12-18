@@ -1,0 +1,8 @@
+data/
+data_dummy/
+cache/
+results/_smoke/
+.venv/
+__pycache__/
+.claude/.loop-block-count
+.DS_Store

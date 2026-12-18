@@ -1,0 +1,60 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m harness.run *)",
+      "Bash(python -m harness.compare *)",
+      "Bash(python -m harness.sheet *)",
+      "Bash(python -m harness.check_spec)",
+      "Bash(python -m harness.audit)",
+      "Bash(python -c *)",
+      "Bash(diff *)",
+      "Bash(ls *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add -A)",
+      "Bash(git commit *)",
+      "WebSearch",
+      "WebFetch(domain:arxiv.org)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:huggingface.co)",
+      "Edit(./docs/experiments/**)",
+      "Edit(./docs/BACKLOG_DATA.md)",
+      "Edit(./docs/REPORT.md)",
+      "Edit(./docs/OVERVIEW.html)",
+      "Edit(./docs/PROGRESS.md)"
+    ],
+    "deny": [
+      "Read(./data/*/test/**)",
+      "Edit(./harness/**)",
+      "Edit(./docs/local/**)",
+      "Edit(./.claude/**)",
+      "Edit(./results/**)",
+      "Bash(git push *)",
+      "Bash(git reset *)",
+      "Bash(git checkout *)",
+      "Bash(rm *)",
+      "Bash(curl *)",
+      "Bash(pip *)",
+      "Bash(uv pip *)",
+      "Bash(uv add *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/guard.py" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/check-loop.sh" }
+        ]
+      }
+    ]
+  }
+}

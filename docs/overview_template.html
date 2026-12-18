@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!-- 図解の雛形（テンプレートの持ち物。書き換えない）。researcher がこれを写して docs/OVERVIEW.html を作る。
+     未記入のところをすべて埋め、説明用のコメントは消す。箱・列・カードの数は中身に合わせて増減してよい。CSS はなるべくそのまま使う。 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600">
+<title>実験のまとめ（1枚図解）</title>
+<style>
+  @page { size: 1600px 1130px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #fff; color: #1d2733; font: 16px/1.5 "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", sans-serif;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main { width: 1600px; min-height: 1130px; margin: 0 auto; padding: 32px 44px; display: flex; flex-direction: column; gap: 20px; }
+  h1 { font-size: 30px; line-height: 1.35; }
+  h2 { font-size: 18px; margin-bottom: 8px; color: #0b5cad; }
+  h3 { font-size: 17px; line-height: 1.4; }
+  .sub, .small { font-size: 14px; color: #566575; }
+  .flow { display: flex; align-items: stretch; }
+  .flow > div { flex: 1; border: 1.5px solid #b9c5d1; border-radius: 8px; padding: 10px 14px; }
+  .flow > div + div { margin-left: 34px; position: relative; }
+  .flow > div + div::before { content: "→"; position: absolute; left: -28px; top: 50%; transform: translateY(-50%); font-size: 20px; color: #566575; }
+  .flow > .key { border: 2.5px solid #0b5cad; background: #eaf3fc; }      /* ベースラインから変えた所 */
+  .path > div { display: flex; flex-direction: column; gap: 4px; }
+  .path .auc { font-size: 22px; font-weight: 700; }
+  .path ul { margin-top: auto; padding: 6px 0 0; list-style: none; border-top: 1px dashed #b9c5d1; font-size: 14px; color: #566575; }
+  .path li::before { content: "× "; color: #b3402a; font-weight: 700; }
+  .ideas { display: flex; gap: 24px; }
+  .ideas > div { flex: 1; display: flex; flex-direction: column; gap: 6px; border-top: 3px solid #0b5cad; padding-top: 10px; }
+  .ideas svg { width: 100%; height: 190px; background: #f5f8fb; border-radius: 6px; }
+  .ideas svg text { font-size: 14px; fill: #1d2733; }
+  .ok { fill: #2f7fc9; } .ng { fill: #d9572b; } .line { stroke: #566575; stroke-width: 2; fill: none; }
+  .two { display: flex; gap: 44px; } .two > div { flex: 1; }
+  .two ul { padding-left: 20px; }
+</style>
+</head>
+<body><main>
+
+<header>
+  <h1>（未記入）<!-- 結論を1文で。何をしたら、どこまで良くなったか --></h1>
+  <p class="sub">（未記入）<!-- 対象物・開発データの枚数（OK / NG）・難しさ・実験数・終了理由を1〜2行で --></p>
+</header>
+
+<section>
+  <h2>最終的な手法：画像1枚から NG スコアが出るまで</h2>
+  <!-- 左から右へ処理の順に 3〜6 箱。ベースラインから変えた箱だけ class="key" にする -->
+  <div class="flow">
+    <div><h3>入力</h3><p class="small">（未記入）</p></div>
+    <div class="key"><h3>（未記入）</h3><p class="small">（未記入）</p></div>
+    <div><h3>NG スコア</h3><p class="small">（未記入）</p></div>
+  </div>
+  <p class="small" style="margin-top:6px">青い枠＝ベースラインから変えた所</p>
+</section>
+
+<section>
+  <h2>たどった道筋：採用した変更（左から右）と、その段階で試して不採用にした案（×）</h2>
+  <!-- 1箱 = 採用（KEEP）1つ。× は似た案を1行にまとめる（1箱に4行まで）。INVALID は不採用と書かず「無効」と添える -->
+  <div class="flow path">
+    <div>
+      <h3>（未記入）<!-- 方式の名前 --></h3>
+      <p class="auc">（未記入）<!-- AUC 0.xxx --></p>
+      <p class="small">（未記入）<!-- 95%CI 0.xxx–0.xxx（eNNN） --></p>
+      <ul><li>（未記入）</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>コアとなるアイデア</h2>
+  <!-- 2〜3 枚。効きの大きい順。SVG にはそのアイデアの仕組みを描く（下は書き方の見本なので描き直す） -->
+  <div class="ideas">
+    <div>
+      <svg viewBox="0 0 480 190" role="img" aria-label="（未記入）">
+        <circle class="ok" cx="110" cy="80" r="7"/><circle class="ok" cx="135" cy="100" r="7"/><circle class="ok" cx="100" cy="112" r="7"/>
+        <circle class="ng" cx="330" cy="90" r="8"/><path class="line" d="M145 98 L320 91"/>
+        <text x="80" y="155">（未記入）</text><text x="300" y="155">（未記入）</text>
+      </svg>
+      <h3>（未記入）<!-- アイデアを1文で --></h3>
+      <p>（未記入）<!-- なぜ効くか。2〜3行 --></p>
+      <p class="small">（未記入）<!-- 効果：どの指標がいくつからいくつへ（eNNN → eNNN） --></p>
+    </div>
+  </div>
+</section>
+
+<section class="two">
+  <div><h2>効かなかったことから分かったこと</h2><ul><li>（未記入）</li></ul></div>
+  <div><h2>残っている弱点と注意</h2><ul><li>（未記入）</li></ul></div>
+</section>
+
+<p class="small">数値は開発データでの交差検証の ROC-AUC。test での最終評価は含まない。詳しくは docs/REPORT.md。</p>
+
+</main></body>
+</html>
